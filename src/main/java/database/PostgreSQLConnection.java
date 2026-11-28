@@ -20,10 +20,10 @@ import java.sql.SQLException;
 public final class PostgreSQLConnection {
     // URL server lokal PostgreSQL di port 5432, database "Puziza".
     private static final String URL = "jdbc:postgresql://localhost:5432/Puziza";
-    // Username untuk login ke database.
-    private static final String USER = "gresia";
-    // Password untuk login ke database.
-    private static final String PASSWORD = "Gresia12";
+
+    // Kredensial database yang digunakan oleh driver JDBC.
+    private static final String USER = "neta"; 
+    private static final String PASSWORD = "B@543garneta"; 
 
     /** Constructor privat; kelas ini hanya berisi method statis. */
     private PostgreSQLConnection() {

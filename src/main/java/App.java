@@ -1,4 +1,5 @@
-// Import Main dari package view, kelas JavaFX yang berisi tampilan awal aplikasi.
+package main.java;
+
 import main.java.view.Main;
 
 /**
