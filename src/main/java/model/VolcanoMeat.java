@@ -1,27 +1,31 @@
 package main.java.model;
-/*
- * Class: VolcanoMeat
- * Deskripsi: Model untuk varian pizza VolcanoMeat.
+
+/**
+ * Class VolcanoMeat.
+ * Varian pizza VolcanoMeat dengan topping daging sapi, sosis, dan saus pedas.
+ *
  * @author Gresia Valerina Widi
  * @author Garneta Auril Triasis
  */
-
-// Merepresentasikan varian pizza VolcanoMeat.
 public class VolcanoMeat extends Pizza {
-    // Meneruskan ID, ukuran, dan harga dasar ke kelas Pizza.
+
+    /** Meneruskan ID, ukuran, dan harga dasar ke kelas induk Pizza. */
     public VolcanoMeat(int id, String size, double price) {
+        // Memanggil constructor Pizza dengan ID, ukuran, dan harga.
         super(id, size, price);
     }
 
-    // Nama jenis pizza ini dipakai oleh tampilan dan DAO.
+    /** Nama pizza ini; dipakai untuk tampilan dan pemetaan ke database. */
     @Override
     public String getName() {
+        // Mengembalikan nama pizza.
         return "VolcanoMeat";
     }
 
-    // Deskripsi topping VolcanoMeat.
+    /** Deskripsi topping VolcanoMeat. */
     @Override
     public String getTopping() {
+        // Mengembalikan deskripsi topping.
         return "Beef, sausage, spicy sauce";
     }
 }

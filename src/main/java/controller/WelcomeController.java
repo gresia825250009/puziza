@@ -1,49 +1,63 @@
 package main.java.controller;
-/*
- * Class: WelcomeController
- * Deskripsi: Menangani pilihan akses dari halaman sambutan.
+
+// Import anotasi FXML dari JavaFX untuk menghubungkan tombol dan root dengan file FXML.
+import javafx.fxml.FXML;
+// Import FXMLLoader dari JavaFX untuk membaca file FXML tujuan.
+import javafx.fxml.FXMLLoader;
+// Import Scene dari JavaFX sebagai halaman visual di dalam window.
+import javafx.scene.Scene;
+// Import Stage dari JavaFX sebagai window yang dipakai ulang saat navigasi.
+import javafx.stage.Stage;
+
+/**
+ * Class WelcomeController.
+ * Controller halaman sambutan. Mengarahkan pengguna ke menu pelanggan
+ * atau ke halaman login admin.
+ *
  * @author Gresia Valerina Widi
  * @author Garneta Auril Triasis
  */
-
-// FXML menghubungkan aksi tombol dan kontainer akar dengan controller.
-import javafx.fxml.FXML;
-// FXMLLoader membaca berkas FXML yang dipilih.
-import javafx.fxml.FXMLLoader;
-// Scene menjadi halaman visual di dalam window.
-import javafx.scene.Scene;
-// Stage adalah window yang dipakai ulang saat navigasi.
-import javafx.stage.Stage;
-
-// Mengarahkan pengguna dari halaman sambutan ke menu atau login admin.
 public class WelcomeController {
-    // Event tombol pengguna: pindah ke daftar menu pizza.
+
+    /** Aksi tombol pengguna: membuka daftar menu pizza. */
     @FXML
     private void handleUser() {
+        // Memanggil changeScene untuk membuka user_menu.fxml dengan judul menu.
         changeScene("/main/resources/user_menu.fxml", "Puziza Pizza - Menu");
     }
 
-    // Event tombol admin: pindah ke halaman login.
+    /** Aksi tombol admin: membuka halaman login. */
     @FXML
     private void handleAdmin() {
+        // Memanggil changeScene untuk membuka login.fxml dengan judul login admin.
         changeScene("/main/resources/login.fxml", "Puziza Pizza - Admin Login");
     }
 
-    // Memuat halaman tujuan dan memasangnya pada window saat ini.
+    /**
+     * Memuat FXML tujuan, menambahkan stylesheet, lalu memasang Scene pada window saat ini.
+     * Error hanya dicetak ke konsol.
+     */
     private void changeScene(String resource, String title) {
-        // Membaca FXML tujuan, menambahkan CSS, lalu memasang Scene di Stage.
+        // Blok try untuk menangkap error saat memuat halaman.
         try {
+            // Mengambil window tempat root berada.
             Stage stage = (Stage) root.getScene().getWindow();
+            // Membuat loader untuk file FXML tujuan.
             FXMLLoader loader = new FXMLLoader(getClass().getResource(resource));
+            // Memuat FXML dan membungkusnya dalam Scene berukuran 1000x650.
             Scene scene = new Scene(loader.load(), 1000, 650);
+            // Menambahkan stylesheet CSS aplikasi.
             scene.getStylesheets().add(getClass().getResource("/main/resources/css/style.css").toExternalForm());
+            // Memasang Scene pada window.
             stage.setScene(scene);
+            // Mengatur judul window.
             stage.setTitle(title);
         } catch (Exception e) {
+            // Mencetak detail error ke konsol untuk keperluan debugging.
             e.printStackTrace();
         }
     }
 
-    // Kontainer FXML yang dipakai untuk mengambil Stage aktif.
+    // Root container dari welcome.fxml; dipakai untuk mengambil Stage yang sedang aktif.
     @FXML private javafx.scene.layout.StackPane root;
 }

@@ -1,31 +1,40 @@
 package main.java.database;
-/*
- * Class: PostgreSQLConnection
- * Deskripsi: Membuka koneksi aplikasi ke PostgreSQL.
+
+// Import Connection dari java.sql (library standar JDBC) sebagai tipe koneksi database.
+import java.sql.Connection;
+// Import DriverManager dari java.sql (library standar JDBC) untuk membuka koneksi ke database.
+import java.sql.DriverManager;
+// Import SQLException dari java.sql (library standar JDBC) untuk menangani error database.
+import java.sql.SQLException;
+
+/**
+ * Class PostgreSQLConnection.
+ * Satu pintu untuk membuka koneksi JDBC ke database PostgreSQL (pgAdmin) aplikasi.
+ *
+ * Sebaiknya dipindahkan ke file konfigurasi atau environment variable
+ * agar tidak ikut ter-commit ke repository.
+ *
  * @author Gresia Valerina Widi
  * @author Garneta Auril Triasis
  */
-
-// JDBC menyediakan tipe koneksi, pengelola driver PostgreSQL, dan exception SQL.
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
-
-/** Satu pintu koneksi JDBC ke PostgreSQL/pgAdmin. */
-// Menyediakan koneksi JDBC terpusat ke database PostgreSQL aplikasi.
 public final class PostgreSQLConnection {
-    // URL menunjuk server lokal PostgreSQL, port 5432, dan database puziza.
+    // URL server lokal PostgreSQL di port 5432, database "Puziza".
     private static final String URL = "jdbc:postgresql://localhost:5432/Puziza";
-    // Kredensial database yang digunakan oleh driver JDBC.
-    private static final String USER = "gresia"; 
-    private static final String PASSWORD = "Gresia12"; 
+    // Username untuk login ke database.
+    private static final String USER = "gresia";
+    // Password untuk login ke database.
+    private static final String PASSWORD = "Gresia12";
 
-    // Constructor privat karena kelas ini hanya menyediakan method statis.
+    /** Constructor privat; kelas ini hanya berisi method statis. */
     private PostgreSQLConnection() {
     }
 
-    // Membuka koneksi baru; pemanggil wajib menutupnya setelah operasi selesai.
+    /**
+     * Membuka koneksi baru ke database.
+     * Pemanggil wajib menutup koneksi setelah operasi selesai (gunakan try-with-resources).
+     */
     public static Connection getConnection() throws SQLException {
+        // Membuka koneksi menggunakan URL, username, dan password di atas.
         return DriverManager.getConnection(URL, USER, PASSWORD);
     }
 }

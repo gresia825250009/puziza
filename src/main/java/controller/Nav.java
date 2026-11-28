@@ -1,26 +1,30 @@
 package main.java.controller;
-/*
- * Class: Nav
- * Deskripsi: Helper untuk berpindah antarhalaman aplikasi.
+
+// Import FXMLLoader dari JavaFX (library UI JavaFX) untuk memuat file FXML tampilan.
+import javafx.fxml.FXMLLoader;
+// Import Scene dari JavaFX sebagai isi visual yang dipasang di dalam Stage.
+import javafx.scene.Scene;
+// Import Stage dari JavaFX sebagai window aplikasi.
+import javafx.stage.Stage;
+
+/**
+ * Class Nav.
+ * Helper untuk berpindah antarhalaman dengan satu Stage (window) yang sama.
+ * Ukuran dan judul window disesuaikan untuk tiap halaman.
+ *
  * @author Gresia Valerina Widi
  * @author Garneta Auril Triasis
  */
-
-// Memuat tampilan FXML tujuan.
-import javafx.fxml.FXMLLoader;
-// Scene adalah isi visual di dalam Stage.
-import javafx.scene.Scene;
-// Stage adalah jendela aplikasi yang dipakai ulang.
-import javafx.stage.Stage;
-
-/** Helper pindah halaman supaya ukuran window ikut menyesuaikan tiap halaman. */
-// Menyediakan helper navigasi dengan ukuran window yang sesuai tiap halaman.
 final class Nav {
-    // Constructor privat mencegah pembuatan objek helper navigasi.
+
+    /** Constructor privat; mencegah pembuatan objek helper navigasi. */
     private Nav() {
     }
 
-    // Memuat FXML dan stylesheet, lalu mengatur ukuran serta judul window.
+    /**
+     * Memuat file FXML tujuan beserta stylesheet aplikasi, lalu memasangnya
+     * pada Stage dengan ukuran, judul, dan ukuran minimum yang diberikan.
+     */
     static void go(
             Stage stage,
             String resource,
@@ -29,26 +33,37 @@ final class Nav {
             double h,
             double minW,
             double minH) throws Exception {
-        // Memasang FXML dan stylesheet, lalu mengatur ukuran/judul window.
+        // Membuat loader untuk file FXML yang lokasinya ditentukan oleh resource.
         FXMLLoader loader = new FXMLLoader(Nav.class.getResource(resource));
+        // Memuat FXML dan membungkusnya dalam Scene dengan ukuran w x h.
         Scene scene = new Scene(loader.load(), w, h);
+        // Menambahkan stylesheet CSS aplikasi ke Scene.
         scene.getStylesheets().add(Nav.class.getResource("/main/resources/css/style.css").toExternalForm());
+        // Mengatur lebar minimum window.
         stage.setMinWidth(minW);
+        // Mengatur tinggi minimum window.
         stage.setMinHeight(minH);
+        // Memasang Scene baru pada window.
         stage.setScene(scene);
+        // Mengatur judul window.
         stage.setTitle(title);
-        stage.setWidth(w);   // paksa ukuran window mengikuti halaman baru
+        // Paksa lebar window mengikuti halaman baru.
+        stage.setWidth(w);
+        // Paksa tinggi window mengikuti halaman baru.
         stage.setHeight(h);
+        // Memposisikan window di tengah layar.
         stage.centerOnScreen();
     }
 
+    /** Pindah ke halaman sambutan (welcome). */
     static void home(Stage stage) throws Exception {
-        // Navigasi menuju layar sambutan dengan ukuran window yang sesuai.
+        // Memanggil go dengan file welcome.fxml, judul "Puziza Pizza", ukuran 1000x650, dan minimum 900x600.
         go(stage, "/main/resources/welcome.fxml", "Puziza Pizza", 1000, 650, 900, 600);
     }
 
+    /** Pindah ke halaman pemesanan (order). */
     static void order(Stage stage) throws Exception {
-        // Navigasi menuju layar pemesanan dengan ukuran window yang sesuai.
+        // Memanggil go dengan file order.fxml, judul "Puziza - Pemesanan", ukuran 700x540, dan minimum 640x480.
         go(stage, "/main/resources/order.fxml", "Puziza - Pemesanan", 700, 540, 640, 480);
     }
 }

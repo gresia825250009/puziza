@@ -1,23 +1,28 @@
 package main.java.controller;
-/*
- * Class: InvoiceController
- * Deskripsi: Mengisi dan menampilkan teks invoice transaksi.
+
+// Import anotasi FXML dari JavaFX untuk menghubungkan field dengan file FXML.
+import javafx.fxml.FXML;
+// Import TextArea dari JavaFX, kolom teks multi-baris untuk menampilkan invoice.
+import javafx.scene.control.TextArea;
+
+/**
+ * Class InvoiceController.
+ * Controller untuk tampilan invoice (struk). Menampilkan teks invoice
+ * yang dikirim oleh OrderController.
+ *
  * @author Gresia Valerina Widi
  * @author Garneta Auril Triasis
  */
-
-// Menghubungkan area invoice pada FXML dengan controller ini.
-import javafx.fxml.FXML;
-// TextArea menampilkan invoice dalam beberapa baris.
-import javafx.scene.control.TextArea;
-
-// Mengisi area teks pada tampilan invoice dengan hasil transaksi.
 public class InvoiceController {
-    // Area teks tempat controller pemesan mengirimkan isi invoice.
+
+    // Area teks tempat isi invoice ditampilkan, diisi dari file FXML.
     @FXML private TextArea invoiceArea;
 
-    // Mengisi area invoice setelah FXML berhasil dimuat.
+    /**
+     * Mengisi area invoice dengan teks struk. Dipanggil setelah FXML berhasil dimuat.
+     */
     public void setInvoice(String text) {
+        // Memasukkan teks struk ke dalam area teks.
         invoiceArea.setText(text);
     }
 }

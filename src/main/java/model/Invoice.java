@@ -1,13 +1,13 @@
 package main.java.model;
-/*
- * Interface: Invoice
- * Deskripsi: Kontrak untuk membuat teks invoice.
+
+/**
+ * Interface Invoice.
+ * Kontrak untuk membuat teks invoice (struk) dari sebuah transaksi.
+ *
  * @author Gresia Valerina Widi
  * @author Garneta Auril Triasis
  */
-
-// Menentukan operasi untuk menghasilkan teks invoice transaksi.
 public interface Invoice {
-    // Kontrak bagi model transaksi untuk menyusun invoice dalam bentuk teks.
+    // Method wajib diimplementasikan oleh kelas yang menjadi transaksi; mengembalikan teks struk.
     String generateInvoice();
 }

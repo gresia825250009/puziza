@@ -1,21 +1,22 @@
 package main.java.controller;
-/*
- * Class: Session
- * Deskripsi: Menyimpan informasi kasir yang sedang login.
+
+// Import Cashier dari model sebagai tipe data kasir yang sedang login.
+import main.java.model.Cashier;
+
+/**
+ * Class Session.
+ * Menyimpan kasir yang sedang login agar bisa diakses dari halaman mana pun
+ * (misalnya sebagai pilihan awal kasir di halaman order).
+ *
  * @author Gresia Valerina Widi
  * @author Garneta Auril Triasis
  */
-
-// Tipe data yang disimpan sebagai pengguna aktif.
-import main.java.model.Cashier;
-
-/** Menyimpan kasir yang terakhir login (dipakai sebagai pilihan awal di halaman order). */
-// Menyimpan kasir aktif agar dapat dipakai lintas halaman.
 final class Session {
-    // Referensi kasir yang login; null berarti belum ada sesi kasir.
+
+    // Kasir yang sedang login; null berarti belum ada sesi kasir.
     static Cashier currentCashier;
 
-    // Constructor privat karena Session hanya menyimpan data statis.
+    /** Constructor privat; Session hanya menyimpan data statis. */
     private Session() {
     }
 }
